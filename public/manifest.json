@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "Form Saver",
+    "version": "1.0.0",
+    "description": "Automatically captures and downloads Google Forms as screenshots before submission",
+    "permissions": [
+        "downloads",
+        "activeTab",
+        "tabs",
+        "alarms",
+        "scripting",
+        "pageCapture",
+        "storage",
+        "sidePanel",
+        "notifications"
+    ],
+    "action": {},
+    "host_permissions": [
+        "https://docs.google.com/forms/*",
+        "<all_urls>"
+    ],
+    "side_panel": {
+        "default_path": "index.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://docs.google.com/forms/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "icons": {
+        "16": "icon.png",
+        "48": "icon.png",
+        "128": "icon.png"
+    }
+}
